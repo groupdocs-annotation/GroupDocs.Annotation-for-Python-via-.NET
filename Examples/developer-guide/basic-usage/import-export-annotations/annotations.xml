@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfAnnotationBase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <AnnotationBase xsi:type="AreaAnnotation">
+    <Id>5</Id>
+    <CreatedOn>0001-01-01T00:00:00</CreatedOn>
+    <Message>Area annotation</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <Type>Area</Type>
+    <BackgroundColor>-256</BackgroundColor>
+    <Box>
+      <X>100</X>
+      <Y>100</Y>
+      <Width>100</Width>
+      <Height>100</Height>
+    </Box>
+    <Opacity xsi:nil="true" />
+    <PenColor xsi:nil="true" />
+    <PenStyle xsi:nil="true" />
+    <PenWidth xsi:nil="true" />
+  </AnnotationBase>
+  <AnnotationBase xsi:type="EllipseAnnotation">
+    <Id>6</Id>
+    <CreatedOn>0001-01-01T00:00:00</CreatedOn>
+    <Message>Ellipse annotation</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <Type>Ellipse</Type>
+    <BackgroundColor>-7278960</BackgroundColor>
+    <Box>
+      <X>100</X>
+      <Y>250</Y>
+      <Width>150</Width>
+      <Height>80</Height>
+    </Box>
+    <Opacity xsi:nil="true" />
+    <PenColor xsi:nil="true" />
+    <PenStyle xsi:nil="true" />
+    <PenWidth xsi:nil="true" />
+  </AnnotationBase>
+</ArrayOfAnnotationBase>

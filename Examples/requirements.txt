@@ -1,0 +1,6 @@
+# TEMPORARY: the 26.6.0 release on PyPI is broken (published with a zero/invalid version).
+# Install the Linux wheel directly from the GroupDocs releases (S3) site instead.
+# Restore the PyPI line below once the package is republished to PyPI:
+# groupdocs-annotation-net==26.6.0
+groupdocs-annotation-net @ https://s3.us-west-2.amazonaws.com/groupdocs.files/2026/06/18/groupdocs_annotation_net-26.6.0-py3-none-manylinux1_x86_64.whl
+requests>=2.32.5
