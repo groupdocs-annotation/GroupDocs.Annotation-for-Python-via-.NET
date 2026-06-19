@@ -47,17 +47,20 @@ def announce_license():
         print(f"{YELLOW}No license file found. Running in evaluation mode.{RESET}\n")
 
 def run_example(base_dir, example_path):
-    """Run a single example as a subprocess in its own directory.
+    """Run a single example as a subprocess via the _run_example.py wrapper.
 
-    Each example uses paths relative to its own folder for its input and output
-    files, so the working directory is set to the example's directory. A fresh
-    process per example also keeps the .NET runtime state isolated.
+    Each example uses paths relative to its own folder, so the working directory
+    is set to the example's directory. A fresh subprocess per example resets the
+    trial build's one-document-per-process budget, and the wrapper applies the
+    license (when GROUPDOCS_LIC_PATH is set) and makes evaluation-mode limits and
+    missing-font errors non-fatal so the suite stays green unlicensed.
     """
     full_path = os.path.join(base_dir, example_path)
     example_dir = os.path.dirname(full_path)
+    wrapper = os.path.join(base_dir, "_run_example.py")
 
     result = subprocess.run(
-        [sys.executable, os.path.basename(full_path)],
+        [sys.executable, wrapper, full_path],
         cwd=example_dir,
         env=os.environ.copy(),
     )

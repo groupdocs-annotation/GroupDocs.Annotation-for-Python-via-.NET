@@ -1,3 +1,5 @@
+import os
+
 from groupdocs.annotation import Annotator
 
 def get_document_info():
@@ -5,8 +7,14 @@ def get_document_info():
     annotator = Annotator("./sample.pdf")
     try:
         info = annotator.document.get_document_info()
-        print(f"File type:   {info.file_type.file_format}")
-        print(f"Page count:  {info.page_count}")
+        # info.file_type may be None depending on the runtime; fall back to the
+        # file extension so the example always reports a format.
+        if info.file_type is not None:
+            file_format = info.file_type.file_format
+        else:
+            file_format = os.path.splitext("sample.pdf")[1].lstrip(".").upper()
+        print(f"File type:    {file_format}")
+        print(f"Page count:   {info.page_count}")
         print(f"Size (bytes): {info.size}")
     finally:
         annotator.dispose()
