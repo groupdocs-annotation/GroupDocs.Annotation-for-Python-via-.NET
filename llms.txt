@@ -1,0 +1,31 @@
+# GroupDocs.Annotation for Python via .NET
+
+> GroupDocs.Annotation for Python via .NET is a document annotation API that adds, edits and removes annotations and markup - area and shape annotations, text highlight/underline/strikeout/replacement/redaction, watermarks, image and link stamps, editable text fields and threaded review comments - on 39 file extensions (PDF, Word, Excel, PowerPoint, Visio, images, CAD drawings, HTML and email), and saves the result in the document's own format.
+
+This repository contains runnable Python examples for the on-premise GroupDocs.Annotation for Python via .NET SDK (PyPI package `groupdocs-annotation-net`, version 26.12.0). The package bundles the .NET 10 runtime and the GroupDocs.Annotation engine and works through them, with Python 3.5 - 3.14 on Windows, Linux and macOS; it also installs the `groupdocs-annotation` command. On Linux and macOS some formats and operations are not available yet (previews of PDF pages, image annotations on a PDF or given by `image_path`, presentations, annotations on images and CAD drawings), and `Examples/run_all_examples.py` skips ten examples there.
+
+This repo also ships a detailed `AGENTS.md` (the same reference bundled inside the wheel) with canonical imports, the full API surface, licensing, platform limits, and troubleshooting - read it first when working with the API.
+
+## Docs
+
+- [Documentation](https://docs.groupdocs.com/annotation/python-net/): developer guide for GroupDocs.Annotation for Python via .NET
+- [LLM-optimized docs](https://docs.groupdocs.com/annotation/python-net/llms-full.txt): full documentation as a single machine-readable file
+- [API Reference](https://reference.groupdocs.com/annotation/python-net/): full class and method reference
+- [Supported Document Formats](https://docs.groupdocs.com/annotation/python-net/supported-document-formats/): the file formats the API supports
+- [System Requirements](https://docs.groupdocs.com/annotation/python-net/system-requirements/): supported systems, the Linux packages, and what works on each platform
+- [Command Line Interface](https://docs.groupdocs.com/annotation/python-net/command-line-interface/): add, list, remove, export, import and preview annotations with `groupdocs-annotation`
+
+## Examples
+
+- [Examples folder](https://github.com/groupdocs-annotation/GroupDocs.Annotation-for-Python-via-.NET/tree/main/Examples): the Python examples of the docs, by page (getting-started, developer-guide, product-overview, licensing, use-cases), each folder with the sample files it reads; `run_all_examples.py` runs them all
+- [AGENTS.md](https://github.com/groupdocs-annotation/GroupDocs.Annotation-for-Python-via-.NET/blob/main/AGENTS.md): AI-agent reference bundled inside the wheel - imports, core workflow, API surface, platform limits, troubleshooting
+- [How to Run Examples](https://docs.groupdocs.com/annotation/python-net/how-to-run-examples/): run the examples locally or with the repository's `Dockerfile`
+- [AI agents and LLM integration](https://docs.groupdocs.com/annotation/python-net/agents-and-llm-integration/): using the API from Claude Code, Cursor, and other AI assistants
+- [How-to articles (blog)](https://blog.groupdocs.com/category/annotation/): task-oriented articles on annotating PDF, Word and other documents
+
+## Optional
+
+- [PyPI Package](https://pypi.org/project/groupdocs-annotation-net/): install with `pip install groupdocs-annotation-net`
+- [Releases](https://releases.groupdocs.com/annotation/python-net/): downloadable builds and platform-specific wheels
+- [Free Support Forum](https://forum.groupdocs.com/c/annotation/10): ask questions and get help
+- [Temporary License](https://purchase.groupdocs.com/temporary-license): free 30-day license for evaluation

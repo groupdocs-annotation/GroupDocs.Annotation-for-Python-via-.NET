@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfAnnotationBase xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <AnnotationBase xsi:type="HighlightAnnotation">
+    <Id>1</Id>
+    <CreatedOn>2026-12-12T10:05:00</CreatedOn>
+    <Message>45 days is half as long again as our standard 30. Acceptable only with the volume prices of clause 4.</Message>
+    <PageNumber>0</PageNumber>
+    <Replies>
+      <Reply>
+        <Id>0</Id>
+        <User>
+          <Id>3</Id>
+          <Name>Lena Park</Name>
+          <Role>Editor</Role>
+        </User>
+        <Comment>Northwind ties the 45 days to the volume prices. I suggest we accept both.</Comment>
+        <RepliedOn>2026-12-12T10:40:00</RepliedOn>
+      </Reply>
+      <Reply>
+        <Id>0</Id>
+        <User>
+          <Id>2</Id>
+          <Name>Amara Osei</Name>
+          <Role>Editor</Role>
+        </User>
+        <Comment>Agreed: accept.</Comment>
+        <RepliedOn>2026-12-12T11:05:00</RepliedOn>
+      </Reply>
+    </Replies>
+    <PdfTextDefaultState>
+      <FontColor>6187896</FontColor>
+      <BackgroundColor>16777215</BackgroundColor>
+      <FontName>Calibri</FontName>
+      <FontSize>8</FontSize>
+      <IsBold>false</IsBold>
+      <IsItalic>false</IsItalic>
+      <IsUnderline>false</IsUnderline>
+      <IsStrikeout>false</IsStrikeout>
+      <IsSubscript>false</IsSubscript>
+      <IsSquiggly>false</IsSquiggly>
+      <IsSuperscript>false</IsSuperscript>
+    </PdfTextDefaultState>
+    <Type>TextHighlight</Type>
+    <User>
+      <Id>2</Id>
+      <Name>Amara Osei</Name>
+      <Role>Editor</Role>
+    </User>
+    <BackgroundColor>16770713</BackgroundColor>
+    <FontColor xsi:nil="true" />
+    <Opacity>0.5</Opacity>
+    <Points>
+      <Point>
+        <X>80</X>
+        <Y>730</Y>
+      </Point>
+      <Point>
+        <X>240</X>
+        <Y>730</Y>
+      </Point>
+      <Point>
+        <X>80</X>
+        <Y>650</Y>
+      </Point>
+      <Point>
+        <X>240</X>
+        <Y>650</Y>
+      </Point>
+    </Points>
+  </AnnotationBase>
+  <AnnotationBase xsi:type="EllipseAnnotation">
+    <Id>2</Id>
+    <CreatedOn>2026-12-12T10:20:00</CreatedOn>
+    <Message>Our shelf price for the bag stays $11.90, so the margin holds at $7.85.</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <Type>Ellipse</Type>
+    <User>
+      <Id>1</Id>
+      <Name>Grace Holloway</Name>
+      <Role>Editor</Role>
+    </User>
+    <BackgroundColor xsi:nil="true" />
+    <Box>
+      <X>180</X>
+      <Y>240</Y>
+      <Width>40</Width>
+      <Height>23</Height>
+    </Box>
+    <Opacity xsi:nil="true" />
+    <PenColor>3050362</PenColor>
+    <PenStyle xsi:nil="true" />
+    <PenWidth>2</PenWidth>
+  </AnnotationBase>
+  <AnnotationBase xsi:type="StrikeoutAnnotation">
+    <Id>3</Id>
+    <CreatedOn>2026-12-12T10:25:00</CreatedOn>
+    <Message>A make-up delivery at noon misses the lunch trade.</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <PdfTextDefaultState>
+      <FontColor>2306109</FontColor>
+      <BackgroundColor>16777215</BackgroundColor>
+      <FontName>Calibri</FontName>
+      <FontSize>11</FontSize>
+      <IsBold>false</IsBold>
+      <IsItalic>false</IsItalic>
+      <IsUnderline>false</IsUnderline>
+      <IsStrikeout>false</IsStrikeout>
+      <IsSubscript>false</IsSubscript>
+      <IsSquiggly>false</IsSquiggly>
+      <IsSuperscript>false</IsSuperscript>
+    </PdfTextDefaultState>
+    <Type>TextStrikeout</Type>
+    <User>
+      <Id>1</Id>
+      <Name>Grace Holloway</Name>
+      <Role>Editor</Role>
+    </User>
+    <FontColor>14711391</FontColor>
+    <BackgroundColor xsi:nil="true" />
+    <Opacity xsi:nil="true" />
+    <Points>
+      <Point>
+        <X>237.9</X>
+        <Y>569</Y>
+      </Point>
+      <Point>
+        <X>386.5</X>
+        <Y>569</Y>
+      </Point>
+      <Point>
+        <X>237.9</X>
+        <Y>555.6</Y>
+      </Point>
+      <Point>
+        <X>386.5</X>
+        <Y>555.6</Y>
+      </Point>
+    </Points>
+  </AnnotationBase>
+  <AnnotationBase xsi:type="ReplacementAnnotation">
+    <Id>4</Id>
+    <CreatedOn>2026-12-12T10:25:00</CreatedOn>
+    <Message>The market stalls open at 07:00: ask for 05:00 to 07:00.</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <Type>TextReplacement</Type>
+    <User>
+      <Id>1</Id>
+      <Name>Grace Holloway</Name>
+      <Role>Editor</Role>
+    </User>
+    <FontColor>14711391</FontColor>
+    <BackgroundColor xsi:nil="true" />
+    <FontSize xsi:nil="true" />
+    <Opacity xsi:nil="true" />
+    <Points>
+      <Point>
+        <X>167.7</X>
+        <Y>569</Y>
+      </Point>
+      <Point>
+        <X>235.4</X>
+        <Y>569</Y>
+      </Point>
+      <Point>
+        <X>167.7</X>
+        <Y>555.6</Y>
+      </Point>
+      <Point>
+        <X>235.4</X>
+        <Y>555.6</Y>
+      </Point>
+    </Points>
+    <TextToReplace>05:00 to 07:00,</TextToReplace>
+  </AnnotationBase>
+  <AnnotationBase xsi:type="AreaAnnotation">
+    <Id>5</Id>
+    <CreatedOn>2026-12-12T10:30:00</CreatedOn>
+    <Message>Check the House Blend volume price against Mateo's price list.</Message>
+    <PageNumber>1</PageNumber>
+    <Replies />
+    <Type>Area</Type>
+    <User>
+      <Id>1</Id>
+      <Name>Grace Holloway</Name>
+      <Role>Editor</Role>
+    </User>
+    <BackgroundColor>16770713</BackgroundColor>
+    <Box>
+      <X>62</X>
+      <Y>302</Y>
+      <Width>470</Width>
+      <Height>15</Height>
+    </Box>
+    <Opacity>0.4</Opacity>
+    <PenColor>3050362</PenColor>
+    <PenStyle xsi:nil="true" />
+    <PenWidth xsi:nil="true" />
+  </AnnotationBase>
+  <AnnotationBase xsi:type="WatermarkAnnotation">
+    <Id>6</Id>
+    <CreatedOn>2026-12-12T08:40:00</CreatedOn>
+    <Message>In review until 12:00 on 12 December</Message>
+    <PageNumber>0</PageNumber>
+    <Replies />
+    <Type>Watermark</Type>
+    <User>
+      <Id>3</Id>
+      <Name>Lena Park</Name>
+      <Role>Editor</Role>
+    </User>
+    <Box>
+      <X>120</X>
+      <Y>600</Y>
+      <Width>360</Width>
+      <Height>100</Height>
+    </Box>
+    <Text>IN REVIEW</Text>
+    <AutoScale>false</AutoScale>
+    <FontColor>14711391</FontColor>
+    <FontSize>48</FontSize>
+    <Opacity>0.35</Opacity>
+    <Angle xsi:nil="true" />
+    <HorizontalAlignment>None</HorizontalAlignment>
+    <VerticalAlignment>None</VerticalAlignment>
+  </AnnotationBase>
+</ArrayOfAnnotationBase>

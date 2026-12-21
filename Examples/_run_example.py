@@ -1,36 +1,13 @@
 """Internal helper: run a single example with evaluation-mode limits made non-fatal.
 
-`run_all_examples.py` invokes this wrapper for each example as a separate
-subprocess. Under the current evaluation limits this gives us:
+run_all_examples.py invokes this wrapper for each example as a separate subprocess.
+A fresh process per example resets the evaluation build's documents-per-process
+budget; this wrapper self-applies the license (when GROUPDOCS_LIC_PATH points at a
+real file) and turns evaluation-limit and missing-font errors into a logged note +
+exit 0, so the example still demonstrates the API and the suite stays green.
 
-  * **Fresh .NET runtime per example.** Without a license the trial build allows
-    only one document to be opened per process; a separate subprocess per example
-    resets that budget so the whole suite runs green unlicensed.
-
-  * **License applied per subprocess.** The parent runner exports
-    ``GROUPDOCS_LIC_PATH`` but cannot license the children in-process (that would
-    license only the parent), so this wrapper self-applies the license when the
-    variable points at a real file.
-
-  * **Evaluation-mode limits are non-fatal.** Several annotation types cannot be
-    added in trial mode (text highlight/underline/strikeout/squiggly,
-    replacement, text redaction, and link), and trial mode caps any collection at
-    4 elements (e.g. saving a page range). The wrapper catches those specific
-    errors, logs a note, and exits 0 — the example still demonstrates the API.
-    With a license applied these never trigger.
-
-  * **Missing fonts are non-fatal.** A couple of examples render text with a named
-    font (e.g. Arial). On a headless host without that font the .NET text engine
-    raises ``FontNotFoundException``; the wrapper notes it and exits 0. On
-    Windows/macOS — or any host where the font (or a fontconfig alias) is present
-    — these examples run fully.
-
-Usage (from ``run_all_examples.py``)::
-
-    python Examples/_run_example.py <path/to/example.py>
+Usage (from run_all_examples.py):  python Examples/_run_example.py <example.py>
 """
-from __future__ import annotations
-
 import os
 import runpy
 import sys
@@ -38,56 +15,45 @@ import sys
 from groupdocs.annotation import License
 
 
-def _apply_license() -> None:
+def _apply_license():
     license_path = os.environ.get("GROUPDOCS_LIC_PATH")
     if license_path and os.path.exists(license_path):
         try:
-            License().set_license(license_path=license_path)
+            License().set_license(license_path)
         except Exception:
-            # If the license can't be applied (corrupted, expired, etc.) just
-            # fall back to evaluation mode — the guards below handle the limits.
             pass
 
 
-def _is_evaluation_limit(exc: BaseException) -> bool:
+def _is_evaluation_limit(exc):
     lowered = str(exc).lower()
     return (
-        "trial mode" in lowered
-        or "evaluation mode" in lowered
+        "evaluation mode" in lowered
         or "evaluation only" in lowered
-        or ("trial" in lowered and "limit" in lowered)
+        or "trial mode" in lowered
+        or "trial version" in lowered
+        or "evaluation version allows" in lowered
+        or ("evaluation" in lowered and "limit" in lowered)
     )
 
 
-def _is_font_unavailable(exc: BaseException) -> bool:
+def _is_font_unavailable(exc):
     lowered = str(exc).lower()
     return "fontnotfoundexception" in lowered or ("font" in lowered and "was not found" in lowered)
 
 
-def main(argv: list[str]) -> int:
+def main(argv):
     if len(argv) != 2:
         print("Usage: _run_example.py <example.py>", file=sys.stderr)
         return 2
-
     _apply_license()
-
     try:
         runpy.run_path(argv[1], run_name="__main__")
     except Exception as exc:
         if _is_evaluation_limit(exc):
-            print(
-                "Note: example stopped at an evaluation-mode limit — "
-                f"{str(exc).splitlines()[0]} "
-                "(apply a license to run it fully)."
-            )
+            print("Note: example stopped at an evaluation-mode limit (apply a license to run it fully).")
             return 0
         if _is_font_unavailable(exc):
-            print(
-                "Note: this example renders text with a named font that is not "
-                "available in this environment (e.g. Arial on a headless Linux "
-                "host). Install the font — or run on Windows/macOS — to exercise "
-                "it fully."
-            )
+            print("Note: example needs a named font not available on this host (run on Windows/macOS or install it).")
             return 0
         raise
     return 0

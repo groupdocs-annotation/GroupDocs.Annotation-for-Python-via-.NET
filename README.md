@@ -1,25 +1,24 @@
 # GroupDocs.Annotation for Python via .NET - Code Examples
 
-[![banner](https://raw.githubusercontent.com/groupdocs/groupdocs.github.io/master/img/banners/groupdocs-annotation-python-net-banner.png)](https://releases.groupdocs.com/annotation/python-net/)
+[![banner](https://raw.githubusercontent.com/groupdocs/groupdocs.github.io/master/img/banners/groupdocs-annotation-common-banner.png)](https://releases.groupdocs.com/annotation/python-net/)
 
-[Product Page](https://products.groupdocs.com/annotation/python-net/) | [Docs](https://docs.groupdocs.com/annotation/python-net/) | [Demos](https://products.groupdocs.app/annotation/family) | [API Reference](https://reference.groupdocs.com/annotation/python-net/) | [Blog](https://blog.groupdocs.com/category/annotation/) | [Search](https://search.groupdocs.com/) | [Free Support](https://forum.groupdocs.com/c/annotation) | [Temporary License](https://purchase.groupdocs.com/temporary-license)
+[Product Page](https://products.groupdocs.com/annotation/python-net/) | [Docs](https://docs.groupdocs.com/annotation/python-net/) | [Demos](https://products.groupdocs.app/annotation/family) | [API Reference](https://reference.groupdocs.com/annotation/python-net/) | [Blog](https://blog.groupdocs.com/category/annotation/) | [Search](https://search.groupdocs.com/) | [Free Support](https://forum.groupdocs.com/c/annotation/) | [Temporary License](https://purchase.groupdocs.com/temporary-license)
 
-[GroupDocs.Annotation for Python via .NET](https://products.groupdocs.com/annotation/python-net/) adds annotations, markups, and comments to documents and images: highlight, underline, strike out, or replace text; draw area, ellipse, point, arrow, distance, and polyline shapes; add watermarks, text fields, links, and image stamps; thread replies, manage annotation versions, and import or export annotations — all on-premise, with no MS Office or OpenOffice installation required.
+[GroupDocs.Annotation for Python via .NET](https://products.groupdocs.com/annotation/python-net/) adds annotations, markups, and comments to documents and images: highlight, underline, strike out, or replace text; draw area, ellipse, point, arrow, distance, and polyline shapes; add watermarks, text fields, links, and image stamps; thread replies; and get, remove, import, or export annotations.
 
 ## Features
 
 - **Text Markup**: Highlight, underline, strike out, squiggly-underline, redact, or replace text.
 - **Graphic Annotations**: Add area, ellipse, point, arrow, distance, and polyline shapes with configurable pen and fill colors.
-- **Rich Annotations**: Add watermarks, text fields, hyperlinks, and image stamps.
+- **Rich Annotations**: Add watermarks, text fields, hyperlinks, image stamps, and PDF form components.
 - **Comments & Replies**: Attach an author and threaded replies to any annotation.
-- **Manage Annotations**: Add, update, get, and remove annotations by id, type, or instance.
-- **Versions**: Keep and retrieve multiple annotation versions of a document.
-- **Import / Export**: Export annotations to XML and import annotations from another document.
+- **Manage Annotations**: Add, update, get, and remove annotations by id, type, or instance; export and import them as XML.
+- **Previews & Command Line**: Render pages with their annotations, and annotate from the terminal with `groupdocs-annotation`.
 - **On-Premise**: No MS Office or OpenOffice installation required.
 
 ## Supported File Formats
 
-GroupDocs.Annotation for Python via .NET supports a wide range of file formats, including Word, Excel, PowerPoint, PDF, OpenDocument, CAD, Visio, email, and image formats. See the [full list of supported formats](https://docs.groupdocs.com/annotation/python-net/supported-document-formats/) for details.
+GroupDocs.Annotation for Python via .NET supports a wide range of file formats, including Word, Excel, PowerPoint, PDF, Visio, OpenDocument, Image, CAD, Email, HTML, and many others. See the [full list of supported formats](https://docs.groupdocs.com/annotation/python-net/getting-started/supported-document-formats/) for details.
 
 ## Get Started
 
@@ -37,26 +36,17 @@ GroupDocs.Annotation for Python via .NET supports a wide range of file formats, 
    cd ./GroupDocs.Annotation-for-Python-via-.NET/Examples
    ```
 
-4. **Install Package**: install dependencies with pip:
+4. **Install Package**: `groupdocs-annotation-net` 26.12.0 is not on PyPI yet. Download the platform-specific `.whl` file from the [GroupDocs Releases](https://releases.groupdocs.com/annotation/python-net/) website (`win_amd64`, `manylinux*_x86_64`, `macosx_*_arm64`, `macosx_*_x86_64`) and `groupdocs_shared_net-26.11.0-py3-none-any.whl` from PyPI into one folder, for example `wheels`, and install both from there:
 
    ```bash
-   pip install -r requirements.txt
+   pip install --no-index --find-links ./wheels groupdocs-annotation-net
    ```
 
-   > **Temporary note:** the `26.6.0` package on PyPI is currently broken, so `requirements.txt` installs the **Linux** wheel directly from the [GroupDocs Releases](https://releases.groupdocs.com/annotation/python-net/) site. On Windows or macOS, install the platform-specific wheel via the alternative step below until the PyPI release is republished.
+   Once the version is on PyPI, install the dependencies with pip instead: `pip install -r requirements.txt`.
 
-   Alternatively, download the platform-specific `.whl` file from the [GroupDocs Releases](https://releases.groupdocs.com/annotation/python-net/) website and install it directly (adjust the filename to your platform — `win_amd64`, `manylinux*_x86_64`, `macosx_*_arm64`, `macosx_*_x86_64`):
+5. **Configure License (Optional)**: `run_all_examples.py` applies a license automatically when the `GROUPDOCS_LIC_PATH` environment variable holds the absolute path of your `.lic` file.
 
-   ```bash
-   pip install ./groupdocs_annotation_net-26.6.0-py3-none-win_amd64.whl
-   ```
-
-5. **Configure License (Optional)**: examples run with the full feature set when a license is available, looking in two places:
-
-   - The `GROUPDOCS_LIC_PATH` environment variable — set it to the absolute path of your `.lic` file (recommended).
-   - Any `*.lic` file in the repository root.
-
-   Without a license, the library runs in evaluation mode (the trial build watermarks the output). Get a free 30-day [temporary license](https://purchase.groupdocs.com/temporary-license) for evaluation.
+   With a license applied, examples run with the full feature set; without one, only the first four pages of a document are processed, and every annotated page carries an evaluation line. Get a free 30-day [temporary license](https://purchase.groupdocs.com/temporary-license) for evaluation.
 
 6. **Run the Examples**: To run all the examples, execute the following command:
 
@@ -66,9 +56,11 @@ GroupDocs.Annotation for Python via .NET supports a wide range of file formats, 
 
    You can also run individual examples by navigating to the folder containing the example script and running it. Output files are placed in the same folder as the script file.
 
+   On Linux and macOS, `run_all_examples.py` skips `add_image_annotation.py`, `change_image_quality.py`, `generate_pages_preview.py`, `generate_preview_with_release.py`, `generate_preview_with_size.py`, `image_annotation_from_url.py`, `load_custom_fonts.py`, `put_image_over_text.py`, `render_pages.py`, `set_preview_resolution.py`: GroupDocs.Annotation 26.12 renders PDF pages, and loads an image from a path or a URL, with System.Drawing, which works on Windows only.
+
 ## Run with Docker
 
-The repository ships a `Dockerfile` that builds a Linux image with Python 3.13, the .NET runtime dependencies (`libicu-dev`, `libgdiplus`, `libfontconfig1`), and the `groupdocs-annotation-net` package preinstalled.
+The repository ships a `Dockerfile` that builds a Linux image with Python 3.13, the system packages the examples need (`libicu-dev`, `libfontconfig1`, `fontconfig`, `ttf-mscorefonts-installer`), and the `groupdocs-annotation-net` package preinstalled. The image installs the package from PyPI, so it builds once `groupdocs-annotation-net` 26.12.0 is published there.
 
 ```bash
 # Build the image
@@ -94,7 +86,7 @@ For on-demand documentation lookups, combine the bundled `AGENTS.md` with the Gr
 
 ## Continuous integration
 
-The `.github/workflows/` directory contains the CI matrix that runs the full example suite on every push. The matrix is reproducible locally via the `Dockerfile` above.
+The `.github/workflows/` directory contains the CI matrix that runs the full example suite. Until `groupdocs-annotation-net` 26.12.0 is on PyPI it runs on demand only (Actions > Run Examples > Run workflow); after that, on every push. The matrix is reproducible locally via the `Dockerfile` above.
 
 ## More Resources
 
@@ -106,4 +98,4 @@ We also offer **GroupDocs.Annotation** packages for other platforms:
 
 ---
 
-[Product Page](https://products.groupdocs.com/annotation/python-net/) | [Docs](https://docs.groupdocs.com/annotation/python-net/) | [Demos](https://products.groupdocs.app/annotation/family) | [API Reference](https://reference.groupdocs.com/annotation/python-net/) | [Blog](https://blog.groupdocs.com/category/annotation/) | [Search](https://search.groupdocs.com/) | [Free Support](https://forum.groupdocs.com/c/annotation) | [Temporary License](https://purchase.groupdocs.com/temporary-license)
+[Product Page](https://products.groupdocs.com/annotation/python-net/) | [Docs](https://docs.groupdocs.com/annotation/python-net/) | [Demos](https://products.groupdocs.app/annotation/family) | [API Reference](https://reference.groupdocs.com/annotation/python-net/) | [Blog](https://blog.groupdocs.com/category/annotation/) | [Search](https://search.groupdocs.com/) | [Free Support](https://forum.groupdocs.com/c/annotation/) | [Temporary License](https://purchase.groupdocs.com/temporary-license)
